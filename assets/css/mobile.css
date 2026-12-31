@@ -1,0 +1,603 @@
+/* ==========================================================================
+   商家通小程序（手机框内）—— 简约主题
+   浅灰底 #F5F6F8 + 白卡片 + 品牌红 #FF4B3E + 黑灰文字（参考「医考APP-主治学习需求」原型）
+   仅作用于 .m-screen 内，重写布局与视觉；字段与交互全部保留。
+   ========================================================================== */
+
+/* ---------- 基础：屏幕 / 滚动区 / 状态栏 / 导航 / 胶囊 / 底部导航 ---------- */
+.m-screen{background:#F5F6F8;color:#1B1B1F;font-size:14px;line-height:1.5;--red:#FF4B3E;--red-deep:#F04134;--red-soft:#FFF1EF;--ink:#1B1B1F;--sub:#8A8A90;--mut:#B6B6BC;--soft:#F5F6F8;--ln:#F0F0F3;}
+.m-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.m-scroll::-webkit-scrollbar{display:none;}
+.m-status{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 28px;font-size:15px;font-weight:600;color:#1B1B1F;background:#fff;letter-spacing:.01em;z-index:6;}
+.m-status.light{background:#fff;}
+.m-status .sic{display:flex;align-items:center;gap:5px;}
+.m-status .sic svg{height:12px;width:auto;display:block;}
+.m-status .batt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;background:#1B1B1F;color:#fff;border-radius:5px;padding:1px 5px;line-height:1.25;}
+.m-status .batt.green{background:#13B981;}
+.m-nav{height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;background:#fff;font-size:17px;font-weight:600;color:#1B1B1F;letter-spacing:.01em;z-index:5;}
+.m-back{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:#1B1B1F;padding:0;border-radius:50%;transition:background .15s;}
+.m-back:active{background:#F5F6F8;}
+.m-back svg{width:19px;height:19px;}
+.m-capsule{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:86px;height:30px;border-radius:15px;border:1px solid #EAEAEE;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:space-around;padding:0 5px;}
+.m-capsule .dots{display:flex;gap:3px;align-items:center;}
+.m-capsule .dots i{width:4px;height:4px;border-radius:50%;background:#1B1B1F;display:block;}
+.m-capsule .dots i:nth-child(2){width:5px;height:5px;}
+.m-capsule .ring{width:14px;height:14px;border-radius:50%;border:2px solid #1B1B1F;display:grid;place-items:center;}
+.m-capsule .ring::after{content:"";width:4px;height:4px;border-radius:50%;background:#1B1B1F;}
+.m-capsule .vline{width:1px;height:15px;background:#E7E7EC;}
+.m-tabbar{height:58px;flex-shrink:0;border-top:1px solid #F0F0F3;background:#fff;display:flex;padding-bottom:4px;z-index:6;}
+.m-tabbar button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:#9A9AA2;padding:0;}
+.m-tabbar button svg{width:22px;height:22px;}
+.m-tabbar button.on{color:#FF4B3E;font-weight:600;}
+
+/* ---------- 通用按钮 / 弹层 ---------- */
+.m-btn{height:42px;padding:0 20px;border-radius:12px;border:1px solid transparent;background:#fff;color:#3A3A40;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;line-height:1;transition:transform .08s,filter .15s;}
+.m-btn:active{transform:scale(.98);}
+.m-btn.blue{background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;box-shadow:0 6px 14px rgba(240,65,52,.22);}
+.m-btn.light{background:#F5F6F8;color:#4B4B52;}
+.m-btn.dark{background:#F5F6F8;color:#4B4B52;}
+.m-btn.danger{background:#FFF1EF;color:#F04134;box-shadow:none;}
+.m-btn.sm{height:32px;padding:0 14px;font-size:13px;border-radius:9px;}
+.m-mask{position:absolute;inset:0;background:rgba(20,20,30,.45);z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;animation:fadeIn .15s;}
+.m-mask.bottom{align-items:flex-end;padding:0;}
+.m-dialog{background:#fff;border-radius:18px;width:100%;max-width:330px;box-shadow:0 20px 50px rgba(15,15,35,.18);overflow:hidden;animation:popIn .18s ease-out;}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+/* ==========================================================================
+   1. 商城 · 商品列表（白底头部 + 浅灰搜索框 + 白色商品卡）
+   ========================================================================== */
+.mall2{background:#F5F6F8;}
+.mall2-head{flex-shrink:0;background:#fff;padding:0 14px 14px;border-bottom:1px solid #F0F0F3;}
+.mall2-nav{height:46px;position:relative;display:flex;align-items:center;justify-content:center;color:#1B1B1F;font-size:17px;font-weight:600;}
+.mall2-nav .m-back{left:0;}
+.mall2-shop{display:flex;align-items:center;gap:8px;color:#1B1B1F;font-size:14px;font-weight:600;margin:2px 2px 12px;}
+.mall2-shop .shic{width:24px;height:24px;border-radius:7px;background:#FFF1EF;color:#FF4B3E;display:grid;place-items:center;flex-shrink:0;}
+.mall2-shop .shic svg{width:14px;height:14px;}
+.mall2-search{display:flex;align-items:center;gap:8px;}
+.mall2-search-box{flex:1;min-width:0;height:40px;border-radius:10px;background:#F5F6F8;display:flex;align-items:center;gap:6px;padding:0 4px 0 11px;}
+.mall2-search-box .sic{width:18px;height:18px;color:#B6B6BC;flex-shrink:0;display:grid;place-items:center;}
+.mall2-search-box .sic svg{width:16px;height:16px;}
+.mall2-search-box input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:13.5px;color:#1B1B1F;height:36px;}
+.mall2-search-box input::placeholder{color:#B6B6BC;}
+.mall2-search-btn{height:32px;padding:0 14px;border-radius:8px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:13px;font-weight:600;flex-shrink:0;line-height:1;}
+.mall2-filter{height:40px;padding:0 11px;border-radius:10px;border:1px solid #E7E7EC;background:#fff;color:#4B4B52;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;}
+.mall2-filter svg{width:14px;height:14px;color:#8A8A90;}
+.mall2-list{padding:14px 12px 10px;}
+.mall2-sec{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 10px;}
+.mall2-sec h3{font-size:15px;font-weight:700;color:#1B1B1F;}
+.mall2-sec span{font-size:11.5px;color:#B6B6BC;}
+.mp-card{display:flex;gap:12px;background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #F0F0F3;}
+.mp-card-img{width:112px;height:84px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#F5F6F8;align-self:flex-start;}
+.mp-card-img img{width:100%;height:100%;object-fit:cover;}
+.mp-card-body{flex:1;min-width:0;display:flex;flex-direction:column;}
+.mp-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;}
+.ptag{font-size:10px;line-height:17px;padding:0 6px;border-radius:5px;border:0;background:#F5F6F8;color:#6B6B72;white-space:nowrap;font-weight:500;}
+.ptag.gray{background:#F5F6F8;color:#B6B6BC;}
+.mp-title{font-size:15px;font-weight:600;color:#1B1B1F;line-height:1.4;}
+.mp-bottom{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:6px;}
+.mp-price{color:#FF4B3E;display:flex;align-items:baseline;line-height:1;white-space:nowrap;}
+.mp-price small{font-size:12px;font-weight:700;margin-right:1px;}
+.mp-price b{font-size:20px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.mp-btns{display:flex;gap:6px;}
+.mp-btn{height:30px;border-radius:8px;border:0;padding:0 12px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;line-height:1;}
+.mp-btn svg{width:13px;height:13px;}
+.mp-btn.ghost{background:#F5F6F8;color:#4B4B52;}
+.mp-btn.pri{background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;}
+.mall-empty{padding:64px 20px;text-align:center;color:#8A8A90;font-size:13px;line-height:2;}
+.mall-empty b{display:block;color:#1B1B1F;font-size:15px;margin-bottom:4px;}
+
+/* 分享选校区弹层 */
+.ss-sheet{padding:18px 18px 16px;max-width:330px;}
+.ss-head{display:flex;align-items:center;gap:11px;margin-bottom:18px;}
+.ss-ic{width:38px;height:38px;border-radius:10px;background:#FFF1EF;color:#FF4B3E;display:grid;place-items:center;flex-shrink:0;}
+.ss-ic svg{width:19px;height:19px;}
+.ss-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.ss-tt b{font-size:17px;font-weight:700;color:#1B1B1F;line-height:1.25;}
+.ss-tt span{font-size:11.5px;color:#8A8A90;line-height:1.45;}
+.sd-x2{border:0;background:#F5F6F8;padding:0;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#6B6B72;flex-shrink:0;}
+.sd-x2 svg{width:14px;height:14px;}
+.ss-field{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.ss-field label{font-size:14px;font-weight:500;color:#3A3A40;white-space:nowrap;}
+.ss-select{flex:1;position:relative;display:flex;align-items:center;}
+.ss-select .pin{position:absolute;left:11px;width:16px;height:16px;color:#FF4B3E;pointer-events:none;display:grid;place-items:center;}
+.ss-select .pin svg{width:16px;height:16px;}
+.ss-select select{width:100%;height:42px;border:1px solid #E7E7EC;border-radius:10px;padding:0 32px 0 33px;font-size:14.5px;font-weight:500;color:#1B1B1F;background:#fff;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238A8A90' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;}
+.ss-acts{display:flex;gap:10px;}
+.ss-acts .m-btn{flex:1;height:42px;border-radius:10px;}
+
+/* ==========================================================================
+   2. 分享到微信（保持微信真实观感，微调）
+   ========================================================================== */
+.wx-screen{background:#EDEDED;}
+.wx-card{border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.wx-card:active{transform:scale(.995);}
+
+/* ==========================================================================
+   3. 商品详情（分享落地页）
+   ========================================================================== */
+.gd2{background:#F5F6F8;}
+.gd2-hero{height:300px;background-size:cover;background-position:top center;background-repeat:no-repeat;position:relative;flex-shrink:0;background-color:#163a9e;}
+.gd2-back{position:absolute;left:6px;top:50px;width:34px;height:36px;background:transparent;border:0;color:transparent;}
+.gd2-back svg{width:18px;height:18px;opacity:0;}
+.gd2-sheet{margin-top:-20px;position:relative;z-index:3;background:#fff;border-radius:20px 20px 0 0;padding:16px 0 18px;}
+.gd2-price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;}
+.gd2-price{color:#FF4B3E;display:flex;align-items:baseline;line-height:1;}
+.gd2-price span{font-size:15px;font-weight:700;margin-right:2px;}
+.gd2-price b{font-size:28px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.gd2-sold{font-size:11.5px;font-weight:500;color:#8A8A90;background:#F5F6F8;border-radius:6px;padding:4px 9px;white-space:nowrap;}
+.gd2-title{font-size:19px;font-weight:700;color:#1B1B1F;line-height:1.4;padding:10px 16px 4px;}
+.gd2-sub{font-size:12.5px;color:#8A8A90;padding:0 16px 14px;line-height:1.6;}
+.gd2-card{margin:0 14px 14px;background:#FAFAFB;border-radius:12px;padding:4px 14px;}
+.gd2-row{display:flex;gap:12px;font-size:13px;line-height:1;padding:10px 0;color:#1B1B1F;}
+.gd2-row + .gd2-row{border-top:1px dashed #ECEDF1;}
+.gd2-row label{width:42px;color:#8A8A90;flex-shrink:0;font-weight:400;line-height:1.5;}
+.gd2-row > span{line-height:1.6;font-weight:500;}
+.gd2-row i{font-style:normal;color:#D9D9DF;margin:0 5px;}
+.gd2-dz{display:inline-block;font-size:10px;line-height:17px;padding:0 6px;border-radius:4px;background:#FFF4E5;color:#C2760A;margin-right:6px;font-weight:500;font-style:normal;}
+.gd2-tabs{display:flex;gap:22px;padding:0 16px;font-size:14px;color:#8A8A90;border-bottom:1px solid #F0F0F3;margin:0 0 12px;}
+.gd2-tabs span{position:relative;padding:6px 0 10px;font-weight:500;}
+.gd2-tabs span.on{color:#1B1B1F;font-weight:700;}
+.gd2-tabs span.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:18px;height:3px;border-radius:2px;background:#FF4B3E;}
+.gd2-banner{width:calc(100% - 28px);margin:0 14px;border-radius:12px;height:auto;}
+.gd2-bar{flex-shrink:0;height:66px;border-top:1px solid #F0F0F3;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px 4px 16px;}
+.gd2-phone{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#8A8A90;font-size:11px;font-weight:500;padding:0 4px;}
+.gd2-phone .ic{width:34px;height:34px;border-radius:50%;background:#F5F6F8;color:#4B4B52;display:grid;place-items:center;}
+.gd2-phone .ic svg{width:16px;height:16px;}
+.gd2-submit{height:44px;padding:0 36px;border-radius:22px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:16px;font-weight:600;box-shadow:0 6px 14px rgba(240,65,52,.25);letter-spacing:.02em;}
+.gd2-submit:active{transform:scale(.98);}
+
+/* 授权手机号底部弹层 */
+.auth2{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:10px 20px 26px;animation:sheetUp .22s ease-out;position:relative;}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.5;}to{transform:translateY(0);opacity:1;}}
+.auth2 .grab{display:block;width:36px;height:4px;border-radius:2px;background:#E7E7EC;margin:0 auto 16px;}
+.auth2-ic{width:52px;height:52px;border-radius:16px;background:#FFF1EF;color:#FF4B3E;display:grid;place-items:center;margin:0 auto 10px;}
+.auth2-ic svg{width:24px;height:24px;}
+.auth2 h4{font-size:18px;font-weight:700;text-align:center;color:#1B1B1F;margin-bottom:6px;}
+.auth2 p{font-size:12.5px;color:#8A8A90;text-align:center;line-height:1.7;margin:0 6px 14px;}
+.auth2-phone{display:flex;align-items:center;justify-content:center;gap:8px;background:#FAFAFB;border-radius:12px;padding:12px 10px;margin-bottom:16px;}
+.auth2-phone .ic{color:#FF4B3E;display:grid;place-items:center;}
+.auth2-phone .ic svg{width:17px;height:17px;}
+.auth2-phone b{font-size:16px;font-weight:700;color:#1B1B1F;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+.auth2-phone em{font-style:normal;font-size:11px;color:#8A8A90;background:#fff;border-radius:6px;padding:2px 7px;border:1px solid #ECEDF1;}
+.auth2-acts{display:flex;gap:10px;}
+.auth2-acts .m-btn{flex:1;height:44px;border-radius:12px;font-size:15px;}
+
+/* 订单提交成功弹层 */
+.qr2{background:#fff;border-radius:20px;width:100%;max-width:316px;padding:22px 18px 16px;position:relative;text-align:center;box-shadow:0 20px 50px rgba(15,15,35,.18);animation:popIn .18s ease-out;}
+.qr2-x{position:absolute;right:10px;top:10px;border:0;background:#F5F6F8;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#6B6B72;}
+.qr2-x svg{width:14px;height:14px;}
+.qr2-badge{width:48px;height:48px;border-radius:50%;background:#E8F8F1;color:#13B981;display:grid;place-items:center;margin:2px auto 10px;}
+.qr2-badge svg{width:23px;height:23px;stroke-width:2.4;}
+.qr2 h4{font-size:17.5px;font-weight:700;color:#1B1B1F;margin-bottom:5px;}
+.qr2-msg{font-size:13px;color:#8A8A90;line-height:1.6;margin-bottom:12px;}
+.qr2-box{background:#FAFAFB;border:1px dashed #E3E3E9;border-radius:14px;padding:12px 10px 10px;margin-bottom:12px;}
+.qr2-box img{width:122px;height:114px;object-fit:contain;margin:0 auto 4px;}
+.qr2-cap{font-size:12px;font-weight:600;color:#3A3A40;}
+.qr2-tip{font-size:12.5px;color:#8A8A90;margin-bottom:12px;}
+.qr2-save{display:block;width:100%;height:44px;border-radius:12px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:15px;font-weight:600;box-shadow:0 6px 14px rgba(240,65,52,.22);}
+.qr2-save:active{transform:scale(.98);}
+
+/* ==========================================================================
+   4. 确认订单（等待付款）
+   ========================================================================== */
+.cf2{background:#F5F6F8;}
+.cf2-head{flex-shrink:0;background:#fff;padding-bottom:18px;border-bottom:1px solid #F0F0F3;border-radius:0 0 18px 18px;}
+.cf2-head .m-status{background:transparent;color:#1B1B1F;}
+.cf2-nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;color:#1B1B1F;}
+.cf2-nav .m-back{left:10px;}
+.cf2-title{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:700;letter-spacing:.01em;}
+.cf2-title svg{width:19px;height:19px;color:#FF4B3E;}
+.cf2-timer{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:8px;}
+.cf2-timer span{width:42px;height:42px;border-radius:9px;background:#FFF1EF;color:#FF4B3E;font-size:22px;font-weight:700;display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums;}
+.cf2-timer i{color:#FF4B3E;font-style:normal;font-weight:700;font-size:20px;}
+.cf2-tip{text-align:center;color:#8A8A90;font-size:12.5px;margin-top:10px;}
+.cf2-body{padding:14px 12px 12px;}
+.cf2-card{background:#fff;border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;border:1px solid #F0F0F3;}
+.cf2-card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.cf2-ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex-shrink:0;}
+.cf2-ic svg{width:14px;height:14px;}
+.cf2-ic.blue{background:#EEF3FF;color:#4C7CF3;}
+.cf2-ic.orange{background:#FFF4E5;color:#F5A524;}
+.cf2-ic.red{background:#FFF1EF;color:#FF4B3E;}
+.cf2-card h4{font-size:15px;font-weight:700;color:#1B1B1F;}
+.cf2-addr{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:5px;}
+.cf2-addr b{font-weight:700;color:#1B1B1F;}
+.cf2-addr span{color:#5A5A62;font-weight:500;font-variant-numeric:tabular-nums;}
+.cf2-card p.addr{font-size:13px;color:#8A8A90;line-height:1.6;}
+.cf2-course{display:flex;align-items:center;gap:12px;background:#FAFAFB;border-radius:10px;padding:10px;margin-bottom:8px;}
+.cf2-course img{width:80px;height:60px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#F0F0F3;}
+.cf2-course b{font-size:15px;font-weight:600;color:#1B1B1F;}
+.cf2-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:#8A8A90;padding:7px 2px 0;}
+.cf2-row b{color:#1B1B1F;font-weight:600;}
+.cf2-row .red{color:#FF4B3E;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;}
+.cf2-coupon{display:inline-flex;align-items:center;border:1px solid #FFD9D4;border-radius:6px;overflow:hidden;font-size:11.5px;font-weight:500;color:#F04134;background:#FFF8F7;padding-right:8px;}
+.cf2-coupon i{font-style:normal;background:#FF4B3E;color:#fff;padding:2px 6px;margin-right:6px;font-weight:600;}
+.cf2-bar{flex-shrink:0;height:64px;background:#fff;border-top:1px solid #F0F0F3;display:flex;align-items:center;justify-content:space-between;padding:0 14px 4px 18px;}
+.cf2-total{display:flex;align-items:baseline;gap:3px;color:#8A8A90;font-size:13.5px;font-weight:500;}
+.cf2-total small{color:#FF4B3E;font-weight:700;font-size:14px;margin-left:4px;}
+.cf2-total b{color:#FF4B3E;font-size:25px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.cf2-submit{height:44px;padding:0 30px;border-radius:22px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:16px;font-weight:600;box-shadow:0 6px 14px rgba(240,65,52,.25);letter-spacing:.02em;}
+.cf2-submit:active{transform:scale(.98);}
+
+/* ==========================================================================
+   5. 订单列表
+   ========================================================================== */
+.orders2{background:#F5F6F8;}
+.otabs{flex-shrink:0;background:#fff;padding:0 16px;border-bottom:1px solid #F0F0F3;}
+.otabs-in{display:flex;gap:26px;}
+.otabs button{height:42px;border:0;background:transparent;font-size:14px;font-weight:500;color:#8A8A90;position:relative;padding:0;}
+.otabs button.on{color:#1B1B1F;font-weight:700;}
+.otabs button.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:6px;width:18px;height:3px;border-radius:2px;background:#FF4B3E;}
+.orders2-body{padding:12px 12px 14px;}
+.oc{background:#fff;border-radius:14px;margin-bottom:10px;border:1px solid #F0F0F3;overflow:hidden;}
+.oc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 8px;}
+.oc-no{font-size:11.5px;color:#8A8A90;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.oc-st{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap;flex-shrink:0;}
+.oc-st.pending{background:#FFF4E5;color:#C2760A;}
+.oc-st.done{background:#E8F8F1;color:#0E9F6E;}
+.oc-st.cancelled{background:#F3F4F6;color:#8A8A90;}
+.oc-main{display:flex;gap:12px;padding:2px 14px 10px;}
+.oc-media{width:88px;flex-shrink:0;display:flex;flex-direction:column;gap:6px;}
+.oc-media img{width:88px;height:66px;border-radius:8px;object-fit:cover;background:#F0F0F3;}
+.oc-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.oc-tags .ptag{font-size:9.5px;line-height:16px;padding:0 5px;}
+.oc-info{flex:1;min-width:0;}
+.oc-title{font-size:15px;font-weight:600;color:#1B1B1F;line-height:1.4;display:flex;align-items:center;gap:4px;margin-bottom:3px;}
+.oc-title .fire{width:13px;height:13px;color:#FF4B3E;flex-shrink:0;}
+.oc-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.85;}
+.oc-meta span{color:#8A8A90;flex-shrink:0;}
+.oc-meta b{font-weight:400;color:#4B4B52;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.oc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 12px;border-top:1px solid #F5F5F7;flex-wrap:wrap;}
+.oc-coin{display:flex;align-items:baseline;gap:5px;font-size:12px;color:#8A8A90;}
+.oc-coin b{font-size:16px;font-weight:700;color:#FF4B3E;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.oc-acts{display:flex;gap:8px;margin-left:auto;}
+.obtn{height:32px;padding:0 15px;border-radius:8px;border:0;font-size:12.5px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+.obtn:active{transform:scale(.97);}
+.obtn.gray{background:#F5F6F8;color:#4B4B52;}
+.obtn.pri{background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;padding:0 18px;}
+.obtn.gold{background:#FFF1EF;color:#F04134;}
+.ord-empty{padding:96px 20px;text-align:center;color:#B6B6BC;font-size:13.5px;line-height:1.9;}
+.ord-empty svg{width:52px;height:52px;color:#E3E3E9;margin:0 auto 10px;}
+
+/* 订单确认弹层 */
+.pm{background:#fff;border-radius:18px;width:100%;max-width:296px;padding:20px 18px 16px;text-align:center;box-shadow:0 20px 50px rgba(15,15,35,.18);animation:popIn .18s ease-out;}
+.pm-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;}
+.pm-ic svg{width:21px;height:21px;}
+.pm-ic.warn{background:#FFF4E5;color:#F5A524;}
+.pm-ic.cancel{background:#FFF1EF;color:#FF4B3E;}
+.pm-ic.pay{background:#FFF1EF;color:#FF4B3E;}
+.pm-title{font-size:16.5px;font-weight:700;color:#1B1B1F;display:block;margin-bottom:9px;}
+.pm-sum{background:#FAFAFB;border-radius:10px;padding:8px 12px;margin-bottom:11px;text-align:left;}
+.pm-sum .kv{padding:3px 0;font-size:12.5px;}
+.pm-sum .kv .k{color:#8A8A90;}
+.pm-sum .kv .v{color:#1B1B1F;font-weight:600;}
+.pm-sum .kv .v.red{color:#FF4B3E;}
+.pm-text{font-size:13px;color:#8A8A90;line-height:1.65;margin-bottom:14px;}
+.pm-acts{display:flex;gap:10px;}
+.pm-acts .m-btn{flex:1;height:42px;border-radius:10px;font-size:14px;}
+
+/* ==========================================================================
+   6. 立即支付（购买商品）
+   ========================================================================== */
+.pay2{background:#F5F6F8;}
+.pay2-top{flex-shrink:0;background:#fff;border-bottom:1px solid #F0F0F3;}
+.pay2-top .m-status{background:transparent;}
+.pay2-top .m-nav{background:transparent;}
+.pay2-body{padding:12px 12px 14px;}
+.pay2-prod{background:#fff;border-radius:14px;padding:12px;display:flex;gap:12px;margin-bottom:10px;border:1px solid #F0F0F3;}
+.pay2-prod img{width:96px;height:72px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#F0F0F3;}
+.pay2-prod-info{flex:1;min-width:0;display:flex;flex-direction:column;}
+.pay2-prod-info .mp-tags{margin-bottom:4px;}
+.pay2-prod-info b{font-size:15px;font-weight:600;color:#1B1B1F;line-height:1.4;}
+.pay2-prod-price{margin-top:auto;display:flex;justify-content:flex-end;align-items:baseline;color:#FF4B3E;line-height:1;}
+.pay2-prod-price small{font-size:12px;font-weight:700;margin-right:1px;}
+.pay2-prod-price strong{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;}
+.pay2-card{background:#fff;border-radius:14px;padding:14px 15px 6px;margin-bottom:10px;border:1px solid #F0F0F3;}
+.pay2-card h4{font-size:15px;font-weight:700;color:#1B1B1F;margin-bottom:2px;letter-spacing:.01em;}
+.pf{display:flex;align-items:center;min-height:46px;border-bottom:1px solid #F5F5F7;font-size:14px;gap:10px;}
+.pf:last-child{border-bottom:0;}
+.pf label{width:78px;flex-shrink:0;color:#8A8A90;font-weight:400;display:flex;align-items:center;gap:2px;}
+.pf label i{color:#FF4B3E;font-style:normal;font-weight:600;}
+.pf .val{flex:1;text-align:right;color:#1B1B1F;font-weight:500;}
+.pf input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:14px;color:#1B1B1F;height:42px;padding:0;text-align:right;font-weight:500;}
+.pf input::placeholder{color:#B6B6BC;font-weight:400;}
+.pf .pick{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:4px;border:0;background:none;padding:0;font-size:14px;font-weight:500;color:#1B1B1F;}
+.pf .pick svg{width:15px;height:15px;color:#B6B6BC;}
+.pr{display:flex;align-items:center;justify-content:space-between;min-height:40px;border-bottom:1px solid #F5F5F7;font-size:13.5px;}
+.pr:last-child{border-bottom:0;}
+.pr label{color:#8A8A90;font-weight:400;}
+.pr b{font-weight:500;color:#1B1B1F;font-variant-numeric:tabular-nums;}
+.pr.total{border-bottom:0;margin-top:2px;padding-top:2px;}
+.pr.total label{color:#1B1B1F;font-weight:600;font-size:14px;}
+.pr.total b{color:#FF4B3E;font-weight:700;font-size:19px;}
+.pay2-tip{font-size:11.5px;color:#B6B6BC;line-height:1.7;padding:0 4px;}
+.pay2-bar{flex-shrink:0;height:64px;background:#fff;border-top:1px solid #F0F0F3;display:flex;align-items:center;justify-content:space-between;padding:0 14px 4px 18px;}
+.pay2-coin{display:flex;align-items:baseline;gap:3px;font-size:13.5px;font-weight:500;color:#8A8A90;}
+.pay2-coin small{color:#FF4B3E;font-weight:700;font-size:14px;margin-left:5px;}
+.pay2-coin b{color:#FF4B3E;font-size:23px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.pay2-buy{height:44px;padding:0 40px;border-radius:22px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:16px;font-weight:600;box-shadow:0 6px 14px rgba(240,65,52,.25);letter-spacing:.02em;}
+.pay2-buy:active{transform:scale(.97);}
+
+/* ==========================================================================
+   7. 订单详情 / 分享订单详情
+   ========================================================================== */
+.od2{background:#F5F6F8;}
+.od2-body{padding:12px 12px 26px;}
+.od2-hero{background:#fff;border:1px solid #F0F0F3;border-radius:14px;padding:14px 15px;margin-bottom:10px;display:flex;align-items:center;gap:11px;color:#1B1B1F;}
+.od2-hero .stic{width:38px;height:38px;border-radius:10px;background:#E8F8F1;color:#13B981;display:grid;place-items:center;flex-shrink:0;}
+.od2-hero.pending .stic{background:#FFF4E5;color:#F5A524;}
+.od2-hero.cancelled .stic{background:#F3F4F6;color:#8A8A90;}
+.od2-hero .stic svg{width:20px;height:20px;}
+.od2-hero .htxt{min-width:0;}
+.od2-hero .htxt b{display:block;font-size:17px;font-weight:700;line-height:1.3;color:#1B1B1F;}
+.od2-hero .htxt span{display:block;font-size:11.5px;color:#8A8A90;margin-top:2px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;}
+.od2-card{background:#fff;border-radius:14px;padding:14px 15px 12px;margin-bottom:10px;border:1px solid #F0F0F3;}
+.od2-card h3{font-size:14.5px;font-weight:700;color:#1B1B1F;margin-bottom:7px;display:flex;align-items:center;gap:7px;letter-spacing:.01em;}
+.od2-card h3::before{content:"";width:3px;height:13px;border-radius:2px;background:#FF4B3E;display:block;}
+.od2-kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;line-height:2;}
+.od2-kv span{color:#8A8A90;flex-shrink:0;}
+.od2-kv b{font-weight:500;color:#1B1B1F;text-align:right;word-break:break-all;font-variant-numeric:tabular-nums;}
+.od2-kv b.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:-.01em;}
+.od2-kv b.price{color:#FF4B3E;font-weight:700;font-size:15px;}
+.od2-course{display:flex;gap:11px;}
+.od2-course img{width:96px;height:72px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#F0F0F3;}
+.od2-course-info{flex:1;min-width:0;}
+.od2-course-info .mp-tags{margin-bottom:4px;}
+.od2-course-info b.t{display:block;font-size:15px;font-weight:600;color:#1B1B1F;line-height:1.4;margin-bottom:3px;}
+.od2-course-info .od2-kv{font-size:12.5px;line-height:1.85;}
+.od2-addr{display:flex;gap:10px;}
+.od2-addr .aic{width:32px;height:32px;border-radius:9px;background:#F5F6F8;color:#6B6B72;display:grid;place-items:center;flex-shrink:0;}
+.od2-addr .aic svg{width:16px;height:16px;}
+.od2-addr .who{font-size:14px;font-weight:600;color:#1B1B1F;margin-bottom:3px;}
+.od2-addr .who span{margin-left:10px;font-weight:500;color:#5A5A62;font-variant-numeric:tabular-nums;}
+.od2-addr .addr{font-size:13px;color:#5A5A62;line-height:1.65;}
+.od2-learn{text-align:center;padding-top:2px;}
+.od2-learn .lt{font-size:12.5px;color:#8A8A90;font-weight:500;margin-bottom:10px;}
+.od2-learn .qbox{background:#FAFAFB;border:1px dashed #E3E3E9;border-radius:14px;padding:12px 10px 10px;margin-bottom:12px;}
+.od2-learn img{width:126px;height:118px;object-fit:contain;margin:0 auto 4px;}
+.od2-learn .cap{font-size:11.5px;color:#8A8A90;font-weight:500;}
+.od2-learn .save{height:42px;width:100%;border-radius:12px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:14.5px;font-weight:600;box-shadow:0 6px 14px rgba(240,65,52,.22);display:block;}
+.od2-learn .save:active{transform:scale(.98);}
+
+/* ==========================================================================
+   8. 短信（保持真实观感，微调）
+   ========================================================================== */
+.sms-screen{background:#fff;}
+.sms-note{background:#FAFAFB;border-color:#ECEDF1;}
+
+/* ==========================================================================
+   9. 新增需求 R8 · 扫码下载 APP 引导页 + 下载APP弹窗
+   ========================================================================== */
+.dl2{background:#fff;}
+.dl2-body{padding:0 0 10px;}
+.dl2-hero{position:relative;line-height:0;background:#EE0019;}
+.dl2-hero-img{display:block;width:100%;height:auto;}
+.dl2-hero .m-status{position:absolute;left:0;right:0;top:0;background:transparent;color:#fff;z-index:3;}
+.dl2-hero .m-status .batt,.dl2-hero .m-status .batt.green{background:rgba(255,255,255,.24);color:#fff;}
+.dl2-back{position:absolute;left:12px;top:50px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;z-index:3;padding:0;}
+.dl2-back svg{width:18px;height:18px;}
+.dl2-back:active{background:rgba(255,255,255,.34);}
+.dl2-feats{list-style:none;margin:0;padding:8px 0 2px;}
+.dl2-feat{display:flex;align-items:flex-start;padding:9px 20px 9px 18px;}
+.dl2-feat > img{width:44px;height:44px;flex-shrink:0;margin:2px 12px 0 0;display:block;}
+.dl2-feat h2{font-size:15.5px;font-weight:700;color:#333;line-height:1.45;margin:0;letter-spacing:.02em;}
+.dl2-feat h2 span{color:#F3210B;}
+.dl2-feat p{font-size:12.5px;color:#999;line-height:1.7;margin:2px 0 0;}
+.dl2-copy{padding:8px 18px 4px;text-align:center;color:#666;}
+.dl2-copy .dl2-campus{display:inline-flex;align-items:center;gap:5px;background:#FFF7F6;border:1px solid #FFE3DF;color:#D9382C;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:500;line-height:1.5;margin-bottom:10px;}
+.dl2-copy .dl2-campus svg{width:12px;height:12px;flex-shrink:0;color:#FF4B3E;}
+.dl2-copy .dl2-campus em{font-style:normal;font-weight:400;color:#B0716A;margin-left:2px;}
+.dl2-copy .legal{border-top:1px solid #EEE;padding-top:9px;font-size:11px;color:#666;line-height:1.75;}
+.dl2-copy .legal p{margin:1px 0;}
+.dl2-bar{flex-shrink:0;background:#fff;border-top:1px solid #F3F3F5;padding:8px 16px 14px;text-align:center;}
+.dl2-hint{font-size:11px;color:#8A8A90;margin-bottom:7px;line-height:1.5;}
+.dl2-hint b{color:#0E9F6E;font-weight:600;}
+.dl2-btn{width:100%;height:50px;border-radius:10px;border:0;background:linear-gradient(90deg,#FF582A,#FE0122);color:#fff;font-size:19px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(254,1,34,.24);letter-spacing:.03em;}
+.dl2-btn svg{width:18px;height:18px;}
+.dl2-btn:active{transform:scale(.985);}
+
+/* 下载APP弹窗（授权成功后） */
+.dlpop{background:#fff;border-radius:20px;width:100%;max-width:316px;padding:22px 18px 16px;position:relative;text-align:center;box-shadow:0 20px 50px rgba(15,15,35,.18);animation:popIn .18s ease-out;}
+.dlpop-x{position:absolute;right:10px;top:10px;border:0;background:#F5F6F8;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#6B6B72;}
+.dlpop-x svg{width:14px;height:14px;}
+.dlpop-logo{width:56px;height:56px;border-radius:16px;background:#fff;border:1px solid #F0F0F3;display:grid;place-items:center;margin:0 auto 8px;box-shadow:0 8px 18px rgba(20,20,40,.06);}
+.dlpop-logo span{font-size:28px;font-weight:900;background:linear-gradient(135deg,#FF6B5E,#F04134);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;}
+.dlpop h4{font-size:17.5px;font-weight:700;color:#1B1B1F;line-height:1.35;}
+.dlpop .sub{font-size:12px;color:#8A8A90;margin:4px 0 12px;line-height:1.6;}
+.dlpop-qr{background:#FAFAFB;border:1px dashed #E3E3E9;border-radius:14px;padding:12px 10px 10px;margin-bottom:10px;}
+.dlpop-qr img{width:126px;height:118px;object-fit:contain;margin:0 auto 4px;}
+.dlpop-qr .cap{font-size:12.5px;font-weight:600;color:#3A3A40;}
+.dlpop-qr .cap2{font-size:11px;color:#8A8A90;margin-top:2px;}
+.dlpop-save{width:100%;height:44px;border-radius:12px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:15px;font-weight:600;box-shadow:0 6px 14px rgba(240,65,52,.22);display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.dlpop-save svg{width:16px;height:16px;}
+.dlpop-save:active{transform:scale(.98);}
+.dlpop-copy{display:inline-block;margin-top:11px;font-size:13px;font-weight:500;color:#FF4B3E;}
+
+/* 小屏手机框 */
+@media (max-width:720px){
+  .gd2-hero{height:286px;}
+  .oc-title{font-size:14.5px;}
+}
+
+/* ==========================================================================
+   10. 选择分享好友（微信「选择聊天」）+ 好友会话时间
+   ========================================================================== */
+.wx-time{text-align:center;font-size:11px;color:#9A9A9A;margin:0 0 10px;}
+.fp2{background:#fff;}
+.fp-top{flex-shrink:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#EDEDED;border-bottom:1px solid #E0E0E0;}
+.fp-top b{font-size:16.5px;font-weight:600;color:#111;}
+.fp-cancel{border:0;background:transparent;color:#576B95;font-size:14.5px;padding:0;font-weight:400;}
+.fp-bal{width:30px;}
+.fp-tipbar{flex-shrink:0;display:flex;align-items:center;gap:4px;padding:8px 14px;background:#F7F7F7;border-bottom:1px solid #EDEDED;font-size:12px;color:#8A8A90;white-space:nowrap;overflow:hidden;}
+.fp-tipbar svg{width:13px;height:13px;color:#FF4B3E;flex-shrink:0;}
+.fp-tipbar b{color:#1B1B1F;font-weight:600;}
+.fp-tipbar .d{color:#C6C6CC;margin:0 2px;}
+.fp-search{flex-shrink:0;margin:10px 12px 2px;height:36px;border-radius:8px;background:#F2F2F2;display:flex;align-items:center;gap:6px;padding:0 10px;color:#A6A6A6;font-size:13.5px;}
+.fp-search .sic{display:grid;place-items:center;color:#A6A6A6;}
+.fp-search svg{width:15px;height:15px;}
+.fp-list{padding:0 0 8px;}
+.fp-sec{font-size:12px;color:#9A9A9A;padding:12px 16px 6px;}
+.fp-row{display:flex;align-items:center;gap:11px;width:100%;border:0;background:#fff;padding:10px 14px;text-align:left;border-bottom:1px solid #F2F2F2;}
+.fp-row:active{background:#F7F7F7;}
+.fp-row .ava{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:600;flex-shrink:0;}
+.fp-name{flex:1;min-width:0;font-size:15.5px;font-weight:500;color:#111;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fp-chk{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;}
+.fp-chk i{width:20px;height:20px;border-radius:50%;border:1.5px solid #C8C8CE;display:block;}
+.fp-chk svg{width:20px;height:20px;color:#07C160;stroke-width:2.6;}
+.fp-chk em{font-style:normal;font-size:12px;color:#B0B0B6;}
+.fp-row.on{background:#F6FBF8;}
+.fp-row.on .fp-chk em{color:#07C160;font-weight:600;}
+.fp-bar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 14px;border-top:1px solid #EDEDED;background:#fff;}
+.fp-sel{font-size:12.5px;color:#9A9A9A;line-height:1.4;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fp-sel b{color:#1B1B1F;font-weight:600;}
+.fp-send{height:40px;padding:0 28px;border-radius:8px;border:0;background:#07C160;color:#fff;font-size:15px;font-weight:600;flex-shrink:0;}
+.fp-send.off{background:#BFE8D2;color:#fff;}
+.fp-send:active{filter:brightness(.96);}
+
+/* ==========================================================================
+   用户端 · 扫码示例（微信「扫一扫」模拟）
+   ========================================================================== */
+.scan2{background:#0E1014;color:#fff;}
+.scan2 .m-status{background:transparent;color:#fff;}
+.scan2 .m-status .batt,.scan2 .m-status .batt.green{background:rgba(255,255,255,.24);color:#fff;}
+.scan2-nav{height:46px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;font-weight:600;}
+.scan2-nav .m-back{left:8px;color:#fff;}
+.scan2 .m-capsule{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.26);}
+.scan2 .m-capsule .dots i{background:#fff;}
+.scan2 .m-capsule .ring{border-color:#fff;}
+.scan2 .m-capsule .ring::after{background:#fff;}
+.scan2 .m-capsule .vline{background:rgba(255,255,255,.35);}
+.scan2-body{padding-bottom:18px;}
+.scan2-view{display:flex;flex-direction:column;align-items:center;padding:18px 0 0;background:radial-gradient(circle at 50% 34%,#2B303B 0%,#15171D 68%);}
+.scan2-frame{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(255,255,255,.05);}
+.scan2-frame .c{position:absolute;width:22px;height:22px;border:3px solid #FF5A4E;}
+.scan2-frame .c1{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:10px 0 0 0;}
+.scan2-frame .c2{right:-1px;top:-1px;border-left:0;border-bottom:0;border-radius:0 10px 0 0;}
+.scan2-frame .c3{left:-1px;bottom:-1px;border-right:0;border-top:0;border-radius:0 0 0 10px;}
+.scan2-frame .c4{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 10px 0;}
+.scan2-qr{width:150px;height:150px;border-radius:10px;background:#fff;border:0;padding:7px;display:block;}
+.scan2-qr img{width:100%;height:100%;object-fit:contain;display:block;}
+.scan2-line{position:absolute;left:14px;right:14px;top:12px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,90,78,0),#FF6B5E,rgba(255,90,78,0));box-shadow:0 0 10px rgba(255,90,78,.9);animation:scanMove 2.2s ease-in-out infinite alternate;}
+@keyframes scanMove{0%{top:12px;opacity:.35;}50%{opacity:1;}100%{top:204px;opacity:.35;}}
+.scan2-cap{display:flex;align-items:center;gap:5px;font-size:11.5px;color:rgba(255,255,255,.72);padding:14px 0 16px;}
+.scan2-cap svg{width:12px;height:12px;flex-shrink:0;color:#FF8A7E;}
+.scan2-hint{text-align:center;font-size:13px;color:rgba(255,255,255,.8);margin:16px 0 16px;}
+.scan2-acts{display:flex;justify-content:center;gap:14px;padding:0 24px;}
+.scan2-act{height:42px;border-radius:21px;padding:0 28px;border:0;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font);}
+.scan2-act svg{width:16px;height:16px;}
+.scan2-act.ghost{background:rgba(255,255,255,.14);color:#fff;}
+.scan2-act.pri{background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;box-shadow:0 8px 18px rgba(240,65,52,.35);}
+.scan2-act:active{transform:scale(.97);}
+.scan2-tip{margin:22px 14px 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 12px;color:rgba(255,255,255,.72);font-size:12px;line-height:1.8;display:flex;gap:8px;align-items:flex-start;}
+.scan2-tip > svg{width:15px;height:15px;flex-shrink:0;margin-top:3px;color:#FF8A7E;}
+.scan2-tip b{color:#fff;font-weight:600;}
+
+/* ==========================================================================
+   用户端 · 商家商城（课程 / 题库 / 图书 分类）
+   ========================================================================== */
+.sh2{background:#F5F6F8;}
+.sh-head{flex-shrink:0;background:#fff;padding:0 14px 12px;border-bottom:1px solid #F0F0F3;}
+.sh-nav{height:46px;position:relative;display:flex;align-items:center;justify-content:center;color:#1B1B1F;font-size:17px;font-weight:600;}
+.sh-nav .m-back{left:0;}
+.sh-shop{display:flex;align-items:center;gap:10px;padding:2px 2px 12px;}
+.sh-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 14px rgba(240,65,52,.22);}
+.sh-shop-txt{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.sh-shop-txt b{font-size:15px;font-weight:700;color:#1B1B1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sh-shop-txt span{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:#8A8A90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sh-shop-txt svg{width:12px;height:12px;flex-shrink:0;}
+.sh-search-box{height:38px;border-radius:10px;background:#F5F6F8;display:flex;align-items:center;gap:6px;padding:0 4px 0 11px;}
+.sh-search-box .sic{width:16px;height:16px;color:#B6B6BC;display:grid;place-items:center;flex-shrink:0;}
+.sh-search-box .sic svg{width:15px;height:15px;}
+.sh-search-box input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:13px;color:#1B1B1F;height:34px;}
+.sh-search-box input::placeholder{color:#B6B6BC;}
+.sh-search-btn{height:30px;padding:0 13px;border-radius:8px;border:0;background:linear-gradient(135deg,#FF6B5E,#F04134);color:#fff;font-size:12.5px;font-weight:600;line-height:1;flex-shrink:0;}
+.sh-cats{flex-shrink:0;display:flex;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid #F0F0F3;overflow-x:auto;scrollbar-width:none;}
+.sh-cats::-webkit-scrollbar{display:none;}
+.sh-cat{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:15px;border:1px solid #ECEDF1;background:#fff;font-size:12.5px;font-weight:500;color:#5A5A62;white-space:nowrap;flex-shrink:0;font-family:var(--font);}
+.sh-cat span{font-family:var(--mono);font-size:10px;color:#B6B6BC;}
+.sh-cat.on{background:var(--red-soft);border-color:#FFD3CC;color:var(--red-deep);font-weight:700;}
+.sh-cat.on span{color:var(--red-deep);}
+.sh-list{padding:12px 12px 14px;}
+.sh-sec{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px 9px;}
+.sh-sec h3{font-size:15px;font-weight:700;color:#1B1B1F;}
+.sh-sec span{font-size:11.5px;color:#B6B6BC;}
+.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sh-card{display:flex;flex-direction:column;background:#fff;border:1px solid #F0F0F3;border-radius:12px;overflow:hidden;padding:0;text-align:left;min-width:0;font-family:var(--font);}
+.sh-card:active{transform:scale(.99);}
+.sh-cover{position:relative;display:block;aspect-ratio:4/3;background:#F5F6F8;overflow:hidden;}
+.sh-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.sh-type{position:absolute;left:7px;top:7px;font-style:normal;font-size:10px;font-weight:700;line-height:1;padding:4px 6px;border-radius:5px;color:#fff;background:#FF4B3E;letter-spacing:.02em;}
+.sh-type.t-c{background:#FF4B3E;}
+.sh-type.t-q{background:#4C7CF3;}
+.sh-type.t-b{background:#C2760A;}
+.sh-hot{position:absolute;right:7px;top:7px;font-style:normal;font-size:10px;font-weight:700;line-height:1;padding:4px 6px;border-radius:5px;background:#1B1B1F;color:#fff;}
+.sh-body{display:flex;flex-direction:column;gap:4px;padding:9px 9px 10px;min-width:0;flex:1;}
+.sh-name{font-size:13px;font-weight:600;color:#1B1B1F;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;}
+.sh-tagline{font-size:10.5px;color:#B6B6BC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sh-foot{display:flex;align-items:baseline;justify-content:space-between;margin-top:auto;padding-top:2px;}
+.sh-price{color:#FF4B3E;font-size:17px;font-weight:800;line-height:1;letter-spacing:-.01em;}
+.sh-price small{font-size:11px;font-weight:700;margin-right:1px;}
+.sh-go{font-size:11px;color:#8A8A90;border:1px solid #ECEDF1;border-radius:9px;padding:2px 8px;line-height:1.4;font-weight:500;}
+.sh-note{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:#B6B6BC;padding:14px 0 4px;line-height:1.6;text-align:center;}
+.sh-note svg{width:13px;height:13px;flex-shrink:0;}
+/* ==========================================================================
+   商品详情 · 专业选择 + 切换专业弹层
+   ========================================================================== */
+.gd2-back{left:4px;top:46px;width:58px;height:58px;z-index:4;}
+.gd2-majorbar{display:flex;align-items:center;gap:8px;padding:0 16px 10px;}
+.gd2-majorbar .lbl{font-size:12.5px;color:#8A8A90;flex-shrink:0;}
+.gd2-major-btn{height:30px;border-radius:15px;border:1px solid #ECEDF1;background:#F5F6F8;padding:0 9px 0 12px;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#1B1B1F;max-width:190px;font-family:var(--font);}
+.gd2-major-btn b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gd2-major-btn svg{width:12px;height:12px;color:#8A8A90;flex-shrink:0;}
+.gd2-major-btn:active{background:#FFF1EF;border-color:#FFD3CC;}
+.gd2-majorbar .mi-tip{margin-left:auto;font-size:11px;color:#B6B6BC;flex-shrink:0;}
+.mj-sheet{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:10px 18px 18px;animation:sheetUp .22s ease-out;max-height:82%;overflow:auto;}
+.mj-sheet .grab{display:block;width:36px;height:4px;border-radius:2px;background:#E7E7EC;margin:0 auto 14px;}
+.mj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 2px 12px;}
+.mj-head b{display:block;font-size:17px;font-weight:700;color:#1B1B1F;line-height:1.35;}
+.mj-head span{display:block;font-size:12px;color:#8A8A90;margin-top:3px;}
+.mj-list{display:flex;flex-direction:column;gap:8px;}
+.mj-row{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 14px;border-radius:12px;border:1px solid #ECEDF1;background:#fff;font-size:14.5px;font-weight:500;color:#1B1B1F;text-align:left;font-family:var(--font);}
+.mj-row:active{transform:scale(.99);}
+.mj-row.on{border-color:#FF4B3E;background:var(--red-soft);color:var(--red-deep);font-weight:700;}
+.mj-row svg{width:18px;height:18px;color:#FF4B3E;flex-shrink:0;}
+.mj-foot{text-align:center;font-size:11.5px;color:#B6B6BC;margin-top:12px;line-height:1.6;}
+
+/* 商家商城 · 商品类型 tab 切换（不显示全部，直接 课程 / 题库 / 图书） */
+.sh-tabs{flex-shrink:0;display:flex;align-items:stretch;background:#fff;border-bottom:1px solid #F0F0F3;padding:0 6px;}
+.sh-tab{flex:1;height:44px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:500;color:#8A8A90;position:relative;font-family:var(--font);}
+.sh-tab em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#B6B6BC;background:#F5F6F8;border-radius:7px;padding:1px 5px;line-height:1.4;}
+.sh-tab.on{color:#1B1B1F;font-weight:700;}
+.sh-tab.on em{color:var(--red-deep);background:var(--red-soft);}
+.sh-tab.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:24px;height:3px;border-radius:2px;background:#FF4B3E;}
+/* 商家商城 · 顶部专业切换 */
+.sh-majorbar{display:flex;align-items:center;gap:8px;padding:0 2px 10px;min-width:0;}
+.sh-major-btn{height:30px;border-radius:15px;border:1px solid #ECEDF1;background:#F5F6F8;padding:0 9px 0 12px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#1B1B1F;font-family:var(--font);flex-shrink:0;}
+.sh-major-btn .lbl{font-size:11.5px;color:#8A8A90;font-weight:500;}
+.sh-major-btn b{font-weight:600;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sh-major-btn svg{width:12px;height:12px;color:#8A8A90;flex-shrink:0;}
+.sh-major-btn:active{background:#FFF1EF;border-color:#FFD3CC;}
+.sh-majorbar .tip{margin-left:auto;font-size:11px;color:#B6B6BC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+/* 商家商城 · 用户端顶部品牌与指标（不展示商家 / 校区名称） */
+.sh-shop-txt{flex:1;}
+.sh-trust{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px 0 6px;border-radius:11px;background:#FFF1EF;color:#F04134;font-size:10.5px;font-weight:600;white-space:nowrap;}
+.sh-trust svg{width:11px;height:11px;}
+.sh-stats{display:flex;align-items:stretch;background:#FAFAFB;border:1px solid #F1F1F4;border-radius:12px;padding:10px 4px;margin:0 2px 12px;}
+.sh-stat{flex:1;min-width:0;text-align:center;padding:0 4px;position:relative;}
+.sh-stat + .sh-stat::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:1px;background:#ECECF0;}
+.sh-stat b{display:block;font-size:16px;font-weight:800;color:#FF4B3E;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.sh-stat b small{font-size:10.5px;font-weight:600;margin-left:1px;}
+.sh-stat span{display:block;font-size:10.5px;color:#8A8A90;margin-top:3px;white-space:nowrap;}
+/* 商家商城 · 在售件数（单指标条，去掉累计学员 / 好评率） */
+.sh-stats{justify-content:center;padding:9px 8px;margin:0 2px 12px;}
+.sh-stat{flex:0 1 auto;display:flex;align-items:baseline;justify-content:center;gap:6px;text-align:left;padding:0 4px;position:static;}
+.sh-stat + .sh-stat::before{display:none;}
+.sh-stat b{display:inline;font-size:17px;font-weight:800;color:#FF4B3E;line-height:1.2;margin:0;}
+.sh-stat b small{font-size:10.5px;font-weight:600;margin-left:1px;}
+.sh-stat span{display:inline;font-size:12px;color:#5A5A62;margin:0;}
+/* 商家端商城 · 专业切换 + 商品类型标签 */
+.mall2-majorbar{display:flex;align-items:center;padding:10px 2px 0;}
+.mall2 .sh-tabs{border-top:0;}
+.ptag.mall-type{color:#fff;font-weight:600;background:#FF4B3E;}
+.ptag.mall-type.t-q{background:#4C7CF3;}
+.ptag.mall-type.t-b{background:#C2760A;}

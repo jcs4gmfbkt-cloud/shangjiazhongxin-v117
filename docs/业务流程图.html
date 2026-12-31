@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>业务流程图 · 商家中心 v1.1.7</title>
+<style>
+html,body{margin:0;padding:0;background:#EEF0F5;}
+body{display:flex;justify-content:center;padding:24px 12px;}
+svg{max-width:1200px;width:100%;height:auto;box-shadow:0 10px 30px rgba(20,20,40,.08);border-radius:20px;}
+</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2378" viewBox="0 0 1200 2378" role="img" aria-label="业务流程图：商家分享商品 → 用户提交订单 → 商家支付开课 → 用户学习">
+<defs>
+  <filter id="sh" x="-8%" y="-12%" width="116%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#141E37" flood-opacity="0.07"/>
+  </filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#98A2B3"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1200" height="2378" rx="0" fill="#F7F8FC"/>
+<rect x="12" y="12" width="1176" height="2354" rx="20" fill="#FFFFFF" stroke="#E9EDF5" stroke-width="1.2"/>
+<text x="40" y="48" font-size="24" font-weight="800" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家通小程序 · 分享下单 → 商家支付开课 → 用户学习</text>
+<text x="40" y="76" font-size="13" fill="#7B8798" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">业务流程总图 ｜ 商家中心 v1.1.7 一月迭代（R1 · R2 · R3 · R4）</text>
+<circle cx="724" cy="42" r="5" fill="#4C7CF3"/>
+<text x="735" y="46.5" font-size="12.5" fill="#4B5563" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户</text>
+<circle cx="812" cy="42" r="5" fill="#FF4B3E"/>
+<text x="823" y="46.5" font-size="12.5" fill="#4B5563" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<circle cx="900" cy="42" r="5" fill="#13B981"/>
+<text x="911" y="46.5" font-size="12.5" fill="#4B5563" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">系统</text>
+<text x="988" y="46.5" font-size="12" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">任一端操作 · 状态同步</text>
+<rect x="200" y="124" width="420" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="135" width="4" height="53" rx="2" fill="#FF4B3E"/>
+<rect x="562" y="134" width="46" height="20" rx="6" fill="#FFF1EF"/>
+<text x="585.0" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<text x="218" y="155" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">1. 商城选品，点击「分享」</text>
+<text x="218" y="179" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">选择要分享的商品，点击商品卡片「分享」按钮</text>
+<rect x="200" y="229" width="420" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="240" width="4" height="72" rx="2" fill="#FF4B3E"/>
+<rect x="562" y="239" width="46" height="20" rx="6" fill="#FFF1EF"/>
+<text x="585.0" y="253" text-anchor="middle" font-size="11" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<text x="218" y="260" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">2. 选择校区 → 选择分享好友 → 发送卡片</text>
+<text x="218" y="284" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">选择校区（保定 / 廊坊 / 石家庄）→ 生成对应校区订单</text>
+<text x="218" y="303" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">微信「选择聊天」选择一位好友 → 发送小程序商品卡片</text>
+<rect x="200" y="353" width="420" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="364" width="4" height="72" rx="2" fill="#4C7CF3"/>
+<rect x="562" y="363" width="46" height="20" rx="6" fill="#EEF3FF"/>
+<text x="585.0" y="377" text-anchor="middle" font-size="11" font-weight="600" fill="#4C7CF3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户</text>
+<text x="218" y="384" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">3. 好友点击卡片，打开「商品详情」</text>
+<text x="218" y="408" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">好友在微信收到卡片 → 点击打开分享落地页</text>
+<text x="218" y="427" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">页面展示商品原价；咨询电话为被分享分校电话</text>
+<path d="M 410,199 L 410,227" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 410,323 L 410,351" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="16" y="134" width="112" height="116" rx="14" fill="#FFFFFF" stroke="#E6EAF2" stroke-width="1.2"/>
+<rect x="16" y="134" width="112" height="32" rx="14" fill="#1B1B1F"/>
+<rect x="16" y="150" width="112" height="16" fill="#1B1B1F"/>
+<text x="72" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">01</text>
+<text x="72" y="186" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">分享获客</text>
+<text x="72" y="206" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家分享</text>
+<text x="72" y="221" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">给好友</text>
+<rect x="200" y="477" width="420" height="50" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="488" width="4" height="28" rx="2" fill="#4C7CF3"/>
+<rect x="562" y="487" width="46" height="20" rx="6" fill="#EEF3FF"/>
+<text x="585.0" y="501" text-anchor="middle" font-size="11" font-weight="600" fill="#4C7CF3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户</text>
+<text x="218" y="508" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">4. 点击「提交订单」</text>
+<path d="M 410,447 L 410,529" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 410,527 L 410,553" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polygon points="410,555 568,601 410,647 252,601" fill="#FFFBF5" stroke="#EBC9A6" stroke-width="1.4" filter="url(#sh)"/>
+<text x="410" y="587" text-anchor="middle" font-size="10.5" font-weight="600" fill="#13B981" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">判断 · 系统</text>
+<text x="410" y="610" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3A2E1D" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">已登录 / 已授权手机号？</text>
+<rect x="413.0" y="656" width="86" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="456" y="669" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B45309" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">否（未授权）</text>
+<path d="M 410,647 L 410,689" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="200" y="691" width="420" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="702" width="4" height="53" rx="2" fill="#4C7CF3"/>
+<rect x="562" y="701" width="46" height="20" rx="6" fill="#EEF3FF"/>
+<text x="585.0" y="715" text-anchor="middle" font-size="11" font-weight="600" fill="#4C7CF3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户</text>
+<text x="218" y="722" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">5. 弹出「授权手机号」底部弹层</text>
+<text x="218" y="746" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">展示微信绑定手机号；未注册的手机号将自动完成注册</text>
+<path d="M 410,766 L 410,792" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polygon points="410,794 532,836 410,878 288,836" fill="#FFFBF5" stroke="#EBC9A6" stroke-width="1.4" filter="url(#sh)"/>
+<text x="410" y="822" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4C7CF3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">判断 · 用户</text>
+<text x="410" y="845" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3A2E1D" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">是否允许授权？</text>
+<rect x="740" y="800" width="300" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)" stroke-dasharray="5 4"/>
+<rect x="740" y="811" width="4" height="53" rx="2" fill="#8A8A90"/>
+<rect x="982" y="810" width="46" height="20" rx="6" fill="#F2F3F6"/>
+<text x="1005.0" y="824" text-anchor="middle" font-size="11" font-weight="600" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">结束</text>
+<text x="758" y="831" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">流程结束</text>
+<text x="758" y="855" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">已拒绝授权：未授权手机号无法提交订单</text>
+<rect x="623.0" y="815" width="38" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="642.0" y="828" text-anchor="middle" font-size="11.5" font-weight="600" fill="#DC2626" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">拒绝</text>
+<path d="M 532,836 L 738,836" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="417.0" y="887" width="38" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="436" y="900" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0E9F6E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">允许</text>
+<path d="M 410,878 L 410,918" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="200" y="920" width="420" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="931" width="4" height="53" rx="2" fill="#13B981"/>
+<rect x="562" y="930" width="46" height="20" rx="6" fill="#E8F8F1"/>
+<text x="585.0" y="944" text-anchor="middle" font-size="11" font-weight="600" fill="#13B981" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">系统</text>
+<text x="218" y="951" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">6. 静默注册，线索归属当前校区</text>
+<text x="218" y="975" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">授权手机号即注册并归属分享校区，同步商家后台（8 个参数）</text>
+<path d="M 410,995 L 410,1021" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polygon points="410,1023 570,1069 410,1115 250,1069" fill="#FFFBF5" stroke="#EBC9A6" stroke-width="1.4" filter="url(#sh)"/>
+<text x="410" y="1055" text-anchor="middle" font-size="10.5" font-weight="600" fill="#13B981" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">判断 · 系统</text>
+<text x="410" y="1078" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3A2E1D" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商品是否需要填写收货地址？</text>
+<rect x="579.0" y="1036" width="98" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="628" y="1049" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B45309" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">是（需要地址）</text>
+<path d="M 570,1069 L 738,1069" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="740" y="1032" width="420" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="740" y="1043" width="4" height="53" rx="2" fill="#4C7CF3"/>
+<rect x="1102" y="1042" width="46" height="20" rx="6" fill="#EEF3FF"/>
+<text x="1125.0" y="1056" text-anchor="middle" font-size="11" font-weight="600" fill="#4C7CF3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户</text>
+<text x="758" y="1063" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">7. 填写 / 确认收货地址</text>
+<text x="758" y="1087" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">需要地址的商品：进入地址页确认收货信息</text>
+<rect x="195.0" y="578" width="86" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="238" y="591" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0E9F6E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">是（已登录）</text>
+<path d="M 252,601 L 168,601 L 168,1069 L 248,1069" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="427.0" y="1122" width="146" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="500" y="1135" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0E9F6E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">否（课程商品无需地址）</text>
+<path d="M 410,1115 L 410,1157" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 950,1107 L 950,1147 L 410,1147 L 410,1157" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="200" y="1159" width="420" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="1170" width="4" height="72" rx="2" fill="#4C7CF3"/>
+<rect x="562" y="1169" width="46" height="20" rx="6" fill="#EEF3FF"/>
+<text x="585.0" y="1183" text-anchor="middle" font-size="11" font-weight="600" fill="#4C7CF3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户</text>
+<text x="218" y="1190" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">8. 订单提交成功</text>
+<text x="218" y="1214" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">弹层提示「订单已提交成功」，回显当前校区 APP 二维码</text>
+<text x="218" y="1233" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">点击「保存」可下载校区 APP 二维码</text>
+<rect x="200" y="1283" width="420" height="113" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="1294" width="4" height="91" rx="2" fill="#13B981"/>
+<rect x="562" y="1293" width="46" height="20" rx="6" fill="#E8F8F1"/>
+<text x="585.0" y="1307" text-anchor="middle" font-size="11" font-weight="600" fill="#13B981" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">系统</text>
+<text x="218" y="1314" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">9. 生成待支付订单 + 发送待支付短信</text>
+<text x="218" y="1338" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家通小程序与商家中心后台同步生成待支付订单（待支付）</text>
+<text x="218" y="1357" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户端按原价（例 ￥2350）；商家应付按校区价（例 ￥750）</text>
+<text x="218" y="1376" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">触发待支付短信 → 通知分校负责人（[商家姓名]、订单号）</text>
+<path d="M 410,1253 L 410,1281" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="16" y="533" width="112" height="116" rx="14" fill="#FFFFFF" stroke="#E6EAF2" stroke-width="1.2"/>
+<rect x="16" y="533" width="112" height="32" rx="14" fill="#1B1B1F"/>
+<rect x="16" y="549" width="112" height="16" fill="#1B1B1F"/>
+<text x="72" y="554" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">02</text>
+<text x="72" y="585" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户提交订单</text>
+<text x="72" y="605" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">授权 · 地址</text>
+<text x="72" y="620" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">提交订单</text>
+<rect x="200" y="1430" width="420" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="1441" width="4" height="72" rx="2" fill="#FF4B3E"/>
+<rect x="562" y="1440" width="46" height="20" rx="6" fill="#FFF1EF"/>
+<text x="585.0" y="1454" text-anchor="middle" font-size="11" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<text x="218" y="1461" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">10. 进入待支付订单</text>
+<text x="218" y="1485" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">小程序「订单 → 待支付」｜商家中心后台「订单列表 → 待支付」</text>
+<text x="218" y="1504" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">两端共用同一笔订单，任一端操作后状态同步</text>
+<path d="M 410,1396 L 410,1428" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 410,1524 L 410,1548" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<polygon points="410,1550 538,1592 410,1634 282,1592" fill="#FFFBF5" stroke="#EBC9A6" stroke-width="1.4" filter="url(#sh)"/>
+<text x="410" y="1578" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">判断 · 商家</text>
+<text x="410" y="1601" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3A2E1D" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">是否支付订单？</text>
+<rect x="580.0" y="1571" width="134" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="647.0" y="1584" text-anchor="middle" font-size="11.5" font-weight="600" fill="#DC2626" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">取消订单（二次确认）</text>
+<path d="M 538,1592 L 738,1592" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="740" y="1555" width="420" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)" stroke-dasharray="5 4"/>
+<rect x="740" y="1566" width="4" height="53" rx="2" fill="#8A8A90"/>
+<rect x="1102" y="1565" width="46" height="20" rx="6" fill="#F2F3F6"/>
+<text x="1125.0" y="1579" text-anchor="middle" font-size="11" font-weight="600" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">结束</text>
+<text x="758" y="1586" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">订单已取消</text>
+<text x="758" y="1610" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">订单变为「已取消」（可删除订单），流程结束</text>
+<rect x="353.0" y="1643" width="122" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="414" y="1656" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0E9F6E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">立即支付 / 支付</text>
+<rect x="200" y="1684" width="204" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="1695" width="4" height="72" rx="2" fill="#FF4B3E"/>
+<rect x="346" y="1694" width="46" height="20" rx="6" fill="#FFF1EF"/>
+<text x="369.0" y="1708" text-anchor="middle" font-size="11" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<text x="218" y="1715" font-size="14.5" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">11a. 小程序支付</text>
+<text x="218" y="1739" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">订单 → 立即支付</text>
+<text x="218" y="1758" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">进入「购买商品」页</text>
+<rect x="416" y="1684" width="204" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="416" y="1695" width="4" height="72" rx="2" fill="#FF4B3E"/>
+<rect x="562" y="1694" width="46" height="20" rx="6" fill="#FFF1EF"/>
+<text x="585.0" y="1708" text-anchor="middle" font-size="11" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<text x="434" y="1715" font-size="14.5" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">11b. 后台支付</text>
+<text x="434" y="1739" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">订单列表 → 支付</text>
+<text x="434" y="1758" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">打开「昭币支付」弹层</text>
+<path d="M 410,1634 L 410,1664" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 302,1664 L 302,1682" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 518,1664 L 518,1682" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 302,1778 L 302,1800 L 518,1800" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 518,1778 L 518,1800" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 410,1800 L 410,1816" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="200" y="1818" width="420" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="1829" width="4" height="72" rx="2" fill="#FF4B3E"/>
+<rect x="562" y="1828" width="46" height="20" rx="6" fill="#FFF1EF"/>
+<text x="585.0" y="1842" text-anchor="middle" font-size="11" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<text x="218" y="1849" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">12. 确认支付：按校区价使用昭币支付</text>
+<text x="218" y="1873" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">购买商品页回显购买手机号、归属校区（只读），姓名选填</text>
+<text x="218" y="1892" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">支付金额 = 校区价 ￥750（用户端原价 ￥2350）</text>
+<rect x="16" y="1446" width="112" height="130" rx="14" fill="#FFFFFF" stroke="#E6EAF2" stroke-width="1.2"/>
+<rect x="16" y="1446" width="112" height="32" rx="14" fill="#1B1B1F"/>
+<rect x="16" y="1462" width="112" height="16" fill="#1B1B1F"/>
+<text x="72" y="1467" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">03</text>
+<text x="72" y="1498" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家支付</text>
+<text x="72" y="1518" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">按校区价</text>
+<text x="72" y="1533" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">支付开课</text>
+<rect x="200" y="1946" width="420" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="1957" width="4" height="53" rx="2" fill="#13B981"/>
+<rect x="562" y="1956" width="46" height="20" rx="6" fill="#E8F8F1"/>
+<text x="585.0" y="1970" text-anchor="middle" font-size="11" font-weight="600" fill="#13B981" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">系统</text>
+<text x="218" y="1977" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">13. 支付成功 → 完成开课</text>
+<text x="218" y="2001" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">订单状态 → 已完成；记录支付时间、支付金额，执行开课</text>
+<path d="M 410,1912 L 410,1944" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="200" y="2051" width="420" height="75" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="2062" width="4" height="53" rx="2" fill="#13B981"/>
+<rect x="562" y="2061" width="46" height="20" rx="6" fill="#E8F8F1"/>
+<text x="585.0" y="2075" text-anchor="middle" font-size="11" font-weight="600" fill="#13B981" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">系统</text>
+<text x="218" y="2082" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">14. 用户生成「课程订单」</text>
+<text x="218" y="2106" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">开课成功后用户侧生成课程订单：课程信息、有效期、学习信息</text>
+<path d="M 410,2021 L 410,2049" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="200" y="2156" width="420" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="200" y="2167" width="4" height="72" rx="2" fill="#4C7CF3"/>
+<rect x="562" y="2166" width="46" height="20" rx="6" fill="#EEF3FF"/>
+<text x="585.0" y="2180" text-anchor="middle" font-size="11" font-weight="600" fill="#4C7CF3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户</text>
+<text x="218" y="2187" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">15. 用户开始学习</text>
+<text x="218" y="2211" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家通小程序「订单 → 已完成」查看课程订单 / 学习信息</text>
+<text x="218" y="2230" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">或保存校区 APP 二维码下载「昭昭医考」APP 学习</text>
+<path d="M 410,2126 L 410,2154" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="740" y="1970" width="420" height="94" rx="12" fill="#FFFFFF" stroke="#E1E6F0" stroke-width="1.2" filter="url(#sh)" stroke-dasharray="5 4"/>
+<rect x="740" y="1981" width="4" height="72" rx="2" fill="#FF4B3E"/>
+<rect x="1102" y="1980" width="46" height="20" rx="6" fill="#FFF1EF"/>
+<text x="1125.0" y="1994" text-anchor="middle" font-size="11" font-weight="600" fill="#FF4B3E" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">商家</text>
+<text x="758" y="2001" font-size="15" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">（可选）商家分享订单给用户</text>
+<text x="758" y="2025" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">已完成订单点「分享订单」→ 用户端「分享订单详情」</text>
+<text x="758" y="2044" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户端不显示支付金额，含学习信息与分校 APP 二维码</text>
+<path d="M 620,1986 L 676,1986 L 676,2010 L 738,2010" fill="none" stroke="#98A2B3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+<rect x="643.0" y="1959" width="110" height="19" rx="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="698.0" y="1972" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">已完成订单可分享</text>
+<rect x="16" y="1954" width="112" height="116" rx="14" fill="#FFFFFF" stroke="#E6EAF2" stroke-width="1.2"/>
+<rect x="16" y="1954" width="112" height="32" rx="14" fill="#1B1B1F"/>
+<rect x="16" y="1970" width="112" height="16" fill="#1B1B1F"/>
+<text x="72" y="1975" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">04</text>
+<text x="72" y="2006" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B1B1F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">开课学习</text>
+<text x="72" y="2026" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">课程订单</text>
+<text x="72" y="2041" text-anchor="middle" font-size="10.5" fill="#8A8A90" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">APP 学习</text>
+<rect x="200" y="2284" width="960" height="66" rx="12" fill="#FAFAFC" stroke="#E6EAF2" stroke-width="1.2"/>
+<text x="218" y="2310" font-size="12.5" font-weight="700" fill="#3A3A40" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">口径说明</text>
+<text x="218" y="2331" font-size="12" fill="#6E7A8F" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif">用户端按商品原价提交订单并展示；商家按校区价（昭币）支付开课；订单状态：待支付 →（支付）已完成 ／（取消）已取消 →（删除）已移除。</text>
+</svg>
+
+</body></html>
